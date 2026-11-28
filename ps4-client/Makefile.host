@@ -1,0 +1,10 @@
+# Host-side unit tests:  make -f Makefile.host test
+CXX ?= g++
+SRCS := $(wildcard src/core/*.cpp src/downloads/*.cpp src/repositories/*.cpp src/metadata/*.cpp src/settings/*.cpp)
+test: tests/test_main.cpp $(SRCS)
+	$(CXX) -std=c++17 -O1 -g -Wall -Wextra -pthread -fsanitize=address,undefined -o /tmp/op_tests $^
+	/tmp/op_tests
+
+preview: tools/ui_preview.cpp src/ui/renderer.cpp src/ui/app.cpp $(SRCS)
+	$(CXX) -std=c++17 -O1 -g -Wall -Wextra -pthread -I/usr/include/freetype2 -o /tmp/op_preview $^ -lfreetype
+	/tmp/op_preview
