@@ -1,0 +1,11 @@
+{% macro cards(games) %}
+<div class="grid">
+{% for e in games %}{% set g = e.row %}
+  <a class="card" href="{{ url_for('web.game', title_id=g.title_id) }}">
+    <div class="cover"><img loading="lazy" width="300" height="400" alt="" src="{{ g.cover_url or url_for('web.cover', title_id=g.title_id) }}"></div>
+    <div class="t">{{ g.title }}</div>
+    <div class="m">{{ g.title_id }} · {% if e.count %}latest {{ e.latest }}{% else %}no patches yet{% endif %}</div>
+  </a>
+{% endfor %}
+</div>
+{% endmacro %}

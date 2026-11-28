@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ g.title }} · Open Patch{% endblock %}
+{% block content %}
+<div class="detail">
+  <div><div class="card"><div class="cover cover-lg" style="aspect-ratio:3/4;border:2px dashed var(--line);border-radius:10px;padding:5px"><img alt="Cover for {{ g.title }}" width="300" height="400" style="width:100%;height:100%;object-fit:cover;border-radius:5px" src="{{ g.cover_url or url_for('web.cover', title_id=g.title_id) }}"></div></div>
+    {% if g.cover_url and (g.cover_attribution or g.cover_license or g.cover_source_url) %}
+    <p class="muted small">Artwork: {{ g.cover_attribution or 'unknown author' }}{% if g.cover_license %}, {{ g.cover_license }}{% endif %}{% if g.cover_source_url %} · <a href="{{ g.cover_source_url }}" rel="noopener noreferrer">source</a>{% endif %}</p>{% endif %}
+  </div>
+  <div>
+    <h1>{{ g.title }}</h1>
+    <p class="muted"><code>{{ g.title_id }}</code></p>
+    {% if g.description %}<p>{{ g.description }}</p>{% endif %}
+    <h2>Patches</h2>
+    {% if patches %}
+    <div class="scroll"><table>
+      <thead><tr><th>Version</th><th>Requires</th><th>Size</th><th>File</th><th>Download</th></tr></thead>
+      <tbody>{% for p in patches %}
+      <tr><td><strong>{{ p.version }}</strong>{% if p.release_date %}<div class="muted small">{{ p.release_date }}</div>{% endif %}</td>
+        <td>{{ p.required_base_version or 'unknown' }}</td>
+        <td>{% if p.size %}{{ '%.1f'|format(p.size/1048576) }} MB{% else %}unknown{% endif %}</td>
+        <td><code>{{ p.filename }}</code>{% if p.sha256 %}<div class="muted small">SHA-256 <code>{{ p.sha256[:16] }}…</code></div>{% else %}<div><span class="tag warn">no checksum</span></div>{% endif %}</td>
+        <td><a href="{{ p.url }}" rel="noopener noreferrer">Direct link</a>{% for m in p.mirrors or [] %}<div class="small"><a href="{{ m }}" rel="noopener noreferrer">Mirror {{ loop.index }}</a></div>{% endfor %}</td></tr>
+      {% if p.notes %}<tr><td></td><td colspan="4" class="muted small">{{ p.notes }}</td></tr>{% endif %}
+      {% endfor %}</tbody></table></div>
+    <p class="muted small">Packages are hosted by third parties. Check each file's checksum when one is listed. Open Patch never installs anything without your confirmation.</p>
+    {% else %}<p class="muted">No patches listed for this game yet.</p>{% endif %}
+    <p><a href="{{ url_for('api.game', title_id=g.title_id) }}">View as JSON</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Manage · Open Patch{% endblock %}
+{% block content %}
+<div class="row" style="justify-content:space-between"><h1>Manage catalog</h1>
+<div class="row"><a class="btn" href="{{ url_for('admin.game_new') }}">Add game</a>
+<form method="post" action="{{ url_for('admin.logout') }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn ghost" type="submit">Sign out</button></form></div></div>
+<div class="scroll"><table><thead><tr><th>Title</th><th>Title ID</th><th>Patches</th><th></th></tr></thead><tbody>
+{% for g in games %}<tr><td>{{ g.title }}</td><td><code>{{ g.title_id }}</code></td><td>{{ g.n }}</td><td><a href="{{ url_for('admin.game_edit', title_id=g.title_id) }}">Edit</a></td></tr>
+{% else %}<tr><td colspan="4" class="muted">No games yet.</td></tr>{% endfor %}</tbody></table></div>
+<h2>Import a repository file</h2>
+<form method="post" action="{{ url_for('admin.import_repo') }}" enctype="multipart/form-data" class="panel">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <label for="f">JSON file</label><input id="f" type="file" name="file" accept="application/json,.json">
+  <label for="j">…or paste JSON</label><textarea id="j" name="json" rows="6" spellcheck="false"></textarea>
+  <p class="muted small">Existing games with the same title ID are updated; patches with the same version are replaced. Every URL is validated.</p>
+  <button class="btn" type="submit">Import</button>
+</form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Repository · Open Patch{% endblock %}
+{% block content %}
+<h1>{{ doc.repository.name }}</h1>
+<p class="lead">{{ doc.repository.description }}</p>
+<div class="panel"><div class="row"><code>{{ doc.repository.url }}</code>
+  <button class="btn small ghost" type="button" data-copy="{{ doc.repository.url }}">Copy URL</button>
+  <a class="btn small ghost" href="{{ url_for('api.repository_json') }}">Open JSON</a></div>
+  <p class="muted small" style="margin-bottom:0">Maintainer: {{ doc.repository.maintainer }} · schema {{ doc.schema_version }} · version {{ doc.repository.version }}</p></div>
+<h2>Patches in this repository</h2>
+<div class="scroll"><table><thead><tr><th>Game</th><th>Title ID</th><th>Version</th><th>File</th><th>Checksum</th></tr></thead><tbody>
+{% for g in doc.games %}{% for p in g.patches %}
+<tr><td><a href="{{ url_for('web.game', title_id=g.title_id) }}">{{ g.title }}</a></td><td><code>{{ g.title_id }}</code></td><td>{{ p.version }}</td><td><code>{{ p.filename }}</code></td><td>{% if p.sha256 %}yes{% else %}<span class="tag warn">none</span>{% endif %}</td></tr>
+{% endfor %}{% endfor %}</tbody></table></div>
+{% endblock %}

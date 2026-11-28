@@ -1,0 +1,5 @@
+Flask>=3.0,<4
+Flask-Cors>=4.0
+Flask-Limiter>=3.5
+requests>=2.31
+pytest>=8.0

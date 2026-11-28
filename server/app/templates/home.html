@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% from "_cards.html" import cards %}
+{% block content %}
+<section class="hero">
+  <h1>Find PS4 patches from any repository.</h1>
+  <p class="lead">Open Patch is a patch catalog that nobody has to run for you. This website is the default repository, but the console app works the same with any repository you add, including your own.</p>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('web.catalog') }}">Browse {{ totals.games }} games</a>
+    <a class="btn ghost" href="{{ url_for('web.docs', slug='self-hosting') }}">Host your own repository</a>
+  </div>
+</section>
+<h2>Recently listed</h2>
+{% if games %}{{ cards(games) }}{% else %}<p class="muted">The catalog is empty. Maintainers can import a repository file from the admin page.</p>{% endif %}
+<div class="cols">
+  <div class="panel"><h3 style="margin-top:0">Add it to the app</h3>
+    <p>In Open Patch on your console go to Repositories, choose Add, and enter:</p>
+    <p><code>{{ site_url }}/api/v1/repository.json</code></p>
+    <button class="btn small ghost" data-copy="{{ site_url }}/api/v1/repository.json" type="button">Copy URL</button></div>
+  <div class="panel"><h3 style="margin-top:0">Decentralized by design</h3>
+    <p>A repository is one JSON file. Put it on GitHub Pages, any web server or this software. Downloads go straight from each repository's own links, never through this server.</p>
+    <p><a href="{{ url_for('web.docs', slug='repository-format') }}">Read the repository format</a></p></div>
+</div>
+{% endblock %}

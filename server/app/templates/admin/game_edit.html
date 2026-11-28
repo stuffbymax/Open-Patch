@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ g.title if g else 'New game' }} · Manage{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('admin.dashboard') }}">← All games</a></p>
+<h1>{{ g.title if g else 'Add game' }}</h1>
+{% set f = form or g or {} %}
+<form method="post" class="panel">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  {% if not g %}<label for="tid">Title ID</label><input id="tid" name="title_id" value="{{ f.title_id or '' }}" placeholder="CUSA00000" required maxlength="9">{% else %}<p class="muted">Title ID <code>{{ g.title_id }}</code></p>{% endif %}
+  <label for="t">Title</label><input id="t" name="title" value="{{ f.title or '' }}" required maxlength="200">
+  <label for="d">Description</label><textarea id="d" name="description" rows="3" maxlength="4000">{{ f.description or '' }}</textarea>
+  <label for="w">Wikipedia page title (for artwork lookup)</label><input id="w" name="wikipedia_title" value="{{ f.wikipedia_title or '' }}" maxlength="200">
+  <label for="c">Cover URL (https)</label><input id="c" name="cover_url" value="{{ f.cover_url or '' }}" maxlength="2048">
+  <p class="muted small">Only paste a cover you have the right to use. Wikipedia lookups apply artwork only when its license is verifiably free.</p>
+  <button class="btn" type="submit">{{ 'Save' if g else 'Add game' }}</button>
+</form>
+{% if g %}
+<form method="post" action="{{ url_for('admin.artwork', title_id=g.title_id) }}" class="row"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn ghost" type="submit">Look up artwork on Wikipedia</button></form>
+<h2>Patches</h2>
+<div class="scroll"><table><thead><tr><th>Version</th><th>File</th><th>URL</th><th></th></tr></thead><tbody>
+{% for p in patches %}<tr><td>{{ p.version }}</td><td><code>{{ p.filename }}</code></td><td class="small">{{ p.url }}</td>
+<td><form method="post" action="{{ url_for('admin.patch_delete', patch_id=p.id) }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn small danger" type="submit">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="4" class="muted">No patches yet.</td></tr>{% endfor %}</tbody></table></div>
+<h3>Add or replace a patch</h3>
+<form method="post" action="{{ url_for('admin.patch_add', title_id=g.title_id) }}" class="panel">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <div class="cols"><div><label for="pv">Version</label><input id="pv" name="version" placeholder="1.05" required></div>
+  <div><label for="pr">Required base version (optional)</label><input id="pr" name="required_base_version" placeholder="1.00"></div></div>
+  <label for="pf">Filename</label><input id="pf" name="filename" placeholder="example_patch.pkg" required>
+  <div class="cols"><div><label for="ps">Size in bytes</label><input id="ps" name="size" inputmode="numeric"></div>
+  <div><label for="pd">Release date</label><input id="pd" name="release_date" placeholder="YYYY-MM-DD"></div></div>
+  <label for="pu">Download URL</label><input id="pu" name="url" required maxlength="2048">
+  <label for="pm">Mirrors (one URL per line)</label><textarea id="pm" name="mirrors" rows="2"></textarea>
+  <label for="ph">SHA-256 (recommended)</label><input id="ph" name="sha256" maxlength="64">
+  <label for="pn">Notes</label><textarea id="pn" name="notes" rows="2" maxlength="2000"></textarea>
+  <p><button class="btn" type="submit">Save patch</button></p>
+</form>
+<form method="post" action="{{ url_for('admin.game_delete', title_id=g.title_id) }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn danger" type="submit">Delete this game and its patches</button></form>
+{% endif %}
+{% endblock %}

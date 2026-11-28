@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "_cards.html" import cards %}
+{% block title %}Games · Open Patch{% endblock %}
+{% block content %}
+<h1>Games</h1>
+<form class="search" method="get" role="search">
+  <input type="search" name="q" value="{{ q }}" placeholder="Title or title ID, e.g. CUSA00000" aria-label="Search games" maxlength="100">
+  <button class="btn" type="submit">Search</button>
+</form>
+<p class="muted small">{{ total }} game{{ '' if total == 1 else 's' }}{% if q %} matching “{{ q }}”{% endif %}</p>
+{% if games %}{{ cards(games) }}{% else %}<p>No games found. Try a shorter search.</p>{% endif %}
+{% if pages > 1 %}<div class="pager">
+  {% if page > 1 %}<a href="{{ url_for('web.catalog', q=q or None, page=page-1) }}">Previous</a>{% endif %}
+  <span class="muted">Page {{ page }} of {{ pages }}</span>
+  {% if page < pages %}<a href="{{ url_for('web.catalog', q=q or None, page=page+1) }}">Next</a>{% endif %}
+</div>{% endif %}
+{% endblock %}

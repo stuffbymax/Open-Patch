@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Open Patch{% endblock %}
+{% block content %}
+<h1>Maintainer sign-in</h1>
+{% if disabled %}<p class="lead">Administration is turned off because <code>ADMIN_PASSWORD_HASH</code> is not set. See the self-hosting guide.</p>
+{% else %}
+<form method="post" class="panel" style="max-width:380px" autocomplete="off">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <label for="u">Username</label><input id="u" name="username" required autocomplete="username">
+  <label for="p">Password</label><input id="p" name="password" type="password" required autocomplete="current-password">
+  <p><button class="btn" type="submit">Sign in</button></p>
+</form>{% endif %}
+{% endblock %}
