@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "name": "Example Open Patch Repository",
+    "description": "Fictional sample data showing every supported field",
+    "url": "https://example.com/repository.json",
+    "maintainer": "Example Maintainers",
+    "version": "1.0",
+    "update_interval_seconds": 3600
+  },
+  "games": [
+    {
+      "title": "Example Game",
+      "title_id": "CUSA00000",
+      "description": "A fictional title used for documentation.",
+      "patches": [
+        {
+          "version": "1.01",
+          "filename": "example_patch_101.pkg",
+          "size": 123456789,
+          "url": "https://example.com/downloads/example_patch_101.pkg",
+          "mirrors": ["https://mirror.example.org/example_patch_101.pkg"],
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "required_base_version": "1.00",
+          "notes": "Placeholder checksum. Replace with the real SHA-256.",
+          "release_date": "2024-01-31"
+        },
+        {
+          "version": "1.02",
+          "filename": "example_patch_102.pkg",
+          "url": "https://example.com/downloads/example_patch_102.pkg",
+          "notes": "Minimal entry: no checksum and no compatibility data, so the app warns."
+        }
+      ]
+    },
+    { "title": "Another Example", "title_id": "CUSA00001", "patches": [] }
+  ]
+}
